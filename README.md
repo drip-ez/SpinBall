@@ -33,16 +33,16 @@ To solve this problem, **Runge–Kutta method** is used to calculate the state o
 ## Installation
 1. Download the Spinball project through git.
 
-   ``git clone https://github.com/zurzeit/SpinBall.git``
+   ``git clone https://github.com/drip-ez/SpinBall.git``
 
-2. Create conda environment with name "spinball" and activate it.
+3. Create conda environment with name "spinball" and activate it.
 
    ```
    conda create -n spinball python=3.9
    conda activate spinball
    ```
 
-3. Install requirements with the following command:
+4. Install requirements with the following command:
 
    ``make setup``
 
