@@ -1,0 +1,11 @@
+# Python 暫存檔
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# C++ / pybind11 編譯產物
+*.so
+*.o
+*.dylib
+*.dll
+build/
