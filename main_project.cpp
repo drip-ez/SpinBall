@@ -42,8 +42,10 @@ int main()
 
     Spinball_cls func_cls(ball.m, ball.r, rho);
     func_cls.print_states();
+
     double total_sec = 1, time_inc = 0.1;
     ans_states = func_cls.RK4_main(total_sec, time_inc, init_state, omega);
+
     func_cls.print_states();
     omega.at(1) = ball.w/2;
     ans_states = func_cls.RK4_main(total_sec*5, time_inc*2, init_state, omega);

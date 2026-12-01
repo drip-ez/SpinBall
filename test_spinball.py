@@ -88,7 +88,7 @@ class GradingTest(unittest.TestCase):
         time_inc = 0.1
         states1 = spinball.RK4_main(total_time, time_inc, drop_ball.init_state, drop_ball.omega)
         spinball.print_states()
-        assert np.array(states1)[-1,4] - np.array(states1)[0,4] < 1/2*9.18*5*5
+        assert np.array(states1)[-1,4] - np.array(states1)[0,4] < 1/2*9.81*5*5
         assert abs(np.array(states1)[-1,0]) < 0.001
         assert abs(np.array(states1)[-1,2]) < 0.001
 

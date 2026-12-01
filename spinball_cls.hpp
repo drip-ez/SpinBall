@@ -66,15 +66,29 @@ public:
             Clmap.push_back(b);
         }
     }
-    std::pair<double, double>  get_Cd_Cl(){
+    // std::pair<double, double>  get_Cd_Cl(){
+    //     std::vector<double> tmp_vec = proj2vector(Omega, Vel_vec);
+    //     std::vector<double> w_effective = linear_trans(Omega, tmp_vec, -1);
+
+    //     double spin_rate = L2_norm(w_effective)*R/L2_norm(Vel_vec);
+    //     std::pair<double,double> cd_cl;
+    //     cd_cl.first = Cdmap[spin_rate_hashfx(spin_rate)];
+    //     cd_cl.second = Clmap[spin_rate_hashfx(spin_rate)];
+    //     return cd_cl;
+    // }
+    std::pair<double, double> get_Cd_Cl(){
+        double v_norm = L2_norm(Vel_vec);
+        // 防護：速度為 0 時，spin_rate 定義為 0，避免 0/0 產生 NaN
+        if (v_norm == 0.0) {
+            return {Cdmap.at(0), Clmap.at(0)}; 
+        }
+
         std::vector<double> tmp_vec = proj2vector(Omega, Vel_vec);
         std::vector<double> w_effective = linear_trans(Omega, tmp_vec, -1);
 
-        double spin_rate = L2_norm(w_effective)*R/L2_norm(Vel_vec);
-        std::pair<double,double> cd_cl;
-        cd_cl.first = Cdmap[spin_rate_hashfx(spin_rate)];
-        cd_cl.second = Clmap[spin_rate_hashfx(spin_rate)];
-        return cd_cl;
+        double spin_rate = L2_norm(w_effective) * R / v_norm;
+        int idx = spin_rate_hashfx(spin_rate);
+        return {Cdmap.at(idx), Clmap.at(idx)}; // 建議改用 .at() 增加安全性
     }
     void get_drag_lift(std::vector<double> input_state){
         std::pair<double,double> Cd_Cl;
@@ -107,7 +121,7 @@ public:
 		        "the spin_rate should be smaller than 0 ");
         }
         int key = (int)(spin_rate*100);
-        if(key >= Cdmap.size()){
+        if(key >= (int)Cdmap.size()){
             return Cdmap.size() - 1;
         }
         return key;
@@ -187,7 +201,7 @@ public:
     }
 private:
     double M, R, Rho, Max_x_distance;
-    double G = -9.18;
+    double G = -9.81;
     double A, drag, lift, Cd, Cl;
     std::vector<double> Omega;
     std::vector<double> Cdmap, Clmap, drag_dir, lift_dir, Vel_vec;   

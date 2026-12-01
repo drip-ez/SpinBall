@@ -55,9 +55,9 @@ if __name__ == '__main__':
     time_inc = 0.02
     input_list = []
     ## append different initial condition of balls
-    input_list.append(data_prepare(spinball, 75, [0,0,2000],total_time, time_inc))
-    input_list.append(data_prepare(spinball, 75, [0,0,4000],total_time, time_inc))
-    input_list.append(data_prepare(spinball, 95, [0,-2000,0],total_time, time_inc))
+    input_list.append(data_prepare(spinball, 75, [0,0,2764],total_time, time_inc))
+    # input_list.append(data_prepare(spinball, 75, [0,0,4000],total_time, time_inc))
+    # input_list.append(data_prepare(spinball, 95, [0,-2000,0],total_time, time_inc))
 
     viz = viz_tool.viz_tool_baseball(spinball, input_list)
     viz.viz_video(save_image=False)
